@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shoes in my size</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --navy: #0f1f2b; --panel: #182e3c; --white: #ffffff; --amber: #ffb84c; --mint: #7ed6b8; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--navy); color: var(--white); font: 18px/1.5 system-ui, "Segoe UI", sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { font-size: 32px; line-height: 1.2; text-wrap: balance; }
+  h2 { font-size: 24px; line-height: 1.3; margin-top: 36px; text-wrap: balance; }
+  h3 { font-size: 20px; line-height: 1.35; }
+  .intro { margin-top: 8px; }
+  form { margin-top: 28px; }
+  label { display: block; font-weight: 600; margin-bottom: 8px; }
+  .row { display: flex; gap: 12px; }
+  input, button { font: inherit; height: 56px; border: 0; border-radius: 12px; }
+  input { width: 104px; padding: 0 16px; font-size: 22px; font-weight: 600; background: var(--white); color: var(--navy); }
+  button { flex: 1; padding: 0 16px; font-weight: 700; background: var(--mint); color: var(--navy); cursor: pointer; }
+  button:disabled { background: var(--panel); color: var(--white); cursor: wait; }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+  .wait { margin-top: 12px; }
+  .count { color: var(--mint); margin-top: 4px; }
+  .note { margin-top: 24px; padding: 16px 20px; border-radius: 12px; background: var(--amber); color: var(--navy); }
+  h2 ~ .note { margin-top: 16px; }
+  article { margin-top: 16px; padding: 20px; border-radius: 16px; background: var(--white); color: var(--navy); }
+  .price { font-size: 28px; font-weight: 700; margin: 4px 0 16px; }
+  article a { display: block; padding: 13px 16px; border-radius: 12px; background: var(--navy); color: var(--white); font-weight: 600; text-align: center; text-decoration: none; }
+  article a:focus-visible { outline-color: var(--navy); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Which shoes have my size?</h1>
+  <p class="intro">I check {{TOTAL}} at the store and show the ones you can buy.</p>
+  <form action="/">
+    <label for="size">Your shoe size (US women's)</label>
+    <div class="row">
+      <input id="size" name="size" value="{{SIZE}}" inputmode="decimal" autocomplete="off" maxlength="5">
+      <button>Find my size</button>
+    </div>
+    <p class="wait" role="status" hidden>If the store is slow, this can take a minute.</p>
+  </form>
+  <section id="results">
+{{RESULTS}}
+  </section>
+</main>
+<script>
+  // While the shoes are being checked, say so and stop a second press.
+  const form = document.querySelector("form"), button = form.querySelector("button"), wait = form.querySelector(".wait");
+  function busy(on) {
+    button.disabled = on;
+    button.textContent = on ? "Checking…" : "Find my size";
+    wait.hidden = !on;
+    document.getElementById("results").hidden = on;
+  }
+  form.addEventListener("submit", () => busy(true));
+  addEventListener("pageshow", () => busy(false));  // also when you come back from the store
+</script>
+</body>
+</html>

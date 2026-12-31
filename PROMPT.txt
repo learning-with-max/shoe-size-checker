@@ -1,0 +1,5 @@
+Build a small website in Python, in a new folder called app.
+I type my shoe size. It checks every shoe in shoes.txt with check_size.py, one after another, and shows only the ones I can buy: the name, the price and a link to the store.
+Say how many shoes it checked, and say so if the store doesn't answer.
+Use Python's own web server. Make it clean and easy to read on a phone, in navy, white, amber and mint.
+Test it with made-up answers, not with the store itself.
